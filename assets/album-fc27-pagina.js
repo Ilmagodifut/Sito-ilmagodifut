@@ -77,7 +77,12 @@
     var l=el('ul','carte'); x.carte.forEach(function(k){
       var li=el('li'); li.appendChild(el('b','',k[1])); var n=el('span','',k[0]); if(k[2]||k[4]) n.appendChild(el('small','',[k[2],k[4]?'olografica':''].filter(Boolean).join(' · '))); li.appendChild(n); li.appendChild(el('em','',f(k[3]))); l.appendChild(li);
     }); c.appendChild(l);
-    var q=el('div','fine'); q.appendChild(el('p','','FUTMAGO le compra per te e toglie dal conto le carte che hai già.')); var z=el('a','btn-primary','Compra con FUTMAGO'); z.href='/futmago#installa'; q.appendChild(z); c.appendChild(q);
+    var nome=aperto.riga.querySelector('.sq').textContent.replace(/ \(.*/,''), q=el('div','fine'), im=el('img'), tx=el('div','dice'), z=el('a','btn-primary','Prova FUTMAGO gratis');
+    im.src='/assets/images/mago-futmago.webp'; im.alt=''; im.width=69; im.height=72; z.href='/futmago#installa';
+    tx.appendChild(el('strong','','Vuoi completare '+nome+' con un tocco?'));
+    tx.appendChild(el('p','','FUTMAGO compra queste carte al posto tuo, dentro la Web App, e salta quelle che hai già.'));
+    var az=el('div','az'); az.appendChild(z); az.appendChild(el('small','','Un album al giorno è gratis, anche senza account'));
+    q.appendChild(im); q.appendChild(tx); q.appendChild(az); c.appendChild(q);
   }
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('tr[data-id]'); if(b) apri(b)});
   /* si fa il conto solo di cio' che si guarda */
