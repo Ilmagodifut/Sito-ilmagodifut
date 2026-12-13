@@ -95,7 +95,7 @@
     im.src='/assets/images/mago-futmago.webp?v=2'; im.alt=''; im.width=68; im.height=96; z.href='/futmago#installa';
     tx.appendChild(el('strong','','Vuoi completare '+nome+' con un tocco?'));
     tx.appendChild(el('p','','FUTMAGO compra queste carte al posto tuo, dentro la Web App, e salta quelle che hai già.'));
-    var az=el('div','az'); az.appendChild(z); az.appendChild(el('small','','Un album al giorno è gratis, anche senza account'));
+    var az=el('div','az'); az.appendChild(z);
     q.appendChild(im); q.appendChild(tx); q.appendChild(az); c.appendChild(q);
   }
   document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('tr[data-id]'); if(b) apri(b)});
