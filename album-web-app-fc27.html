@@ -211,15 +211,12 @@ tr[data-id]{cursor:pointer}tr[data-id]:hover td,tr.su td{background:var(--surfac
 .rosa li{text-align:center;min-width:0}.rosa em{display:block;font-style:normal;font-weight:600;font-size:.95rem;margin-top:-6%}.rosa small{color:var(--text-muted);font-size:.72rem}
 .fut{position:relative;aspect-ratio:288/400;background:center/100% 100% no-repeat;container-type:inline-size;font-family:'Rajdhani',sans-serif;font-weight:700;line-height:1}
 .fut{isolation:isolate}
-/* Olografica: la pellicola arcobaleno sta sullo sfondo, sotto volto e scritte, ritagliata sulla sagoma della carta. */
-.olo{position:absolute;inset:0;overflow:hidden;-webkit-mask:center/100% 100% no-repeat;mask:center/100% 100% no-repeat;mix-blend-mode:color-dodge;opacity:.6;
-background:linear-gradient(to top,rgba(0,0,0,.75) 12%,rgba(0,0,0,.35) 36%,rgba(0,0,0,0) 42%),repeating-linear-gradient(115deg,rgba(0,0,0,.3) 0 2%,rgba(0,0,0,0) 2% 6%),linear-gradient(115deg,#e0408f,#e08a2e 18%,#c9cf3f 32%,#2fcf82 46%,#2aaede 60%,#6a5ce0 76%,#e04fb5)}
-.olo.chiara{mix-blend-mode:hard-light;opacity:.42;background:repeating-linear-gradient(115deg,rgba(255,255,255,.35) 0 2%,rgba(255,255,255,0) 2% 6%),linear-gradient(115deg,#ff5fae,#ffb85c 18%,#f3f77a 32%,#5cffb0 46%,#5cd9ff 60%,#9a8cff 76%,#ff7ad6)}
-.olo::after{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:45%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.95),rgba(255,255,255,0));transform:translateX(-130%);animation:olo 4.5s ease-in-out infinite}
-@keyframes olo{0%{transform:translateX(-130%)}45%,100%{transform:translateX(260%)}}
-.olografica:has(.olo:not(.chiara)) :is(.val,.nom){text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.8)}
+/* Olografica: i due livelli originali di EA, alone e riflesso in 27 fotogrammi, sotto volto e scritte. Tempi della Web App: 27 x 4/60 s, poi una pausa. */
+.olo{position:absolute;inset:0;overflow:hidden;background:url(/assets/carte/olografica.webp) center/100% 100% no-repeat}
+.olo::after{content:'';position:absolute;top:0;left:0;height:100%;width:2700%;background:url(/assets/carte/olografica-riflesso.webp) 0 0/100% 100% no-repeat;animation:olo 5.4s linear infinite;animation-delay:inherit}
+@keyframes olo{0%{transform:translateX(0);animation-timing-function:steps(27)}33.333%,100%{transform:translateX(-100%)}}
 .rosa .tolo{display:inline-block;background:linear-gradient(90deg,#ff8ac4,#ffd27a,#8affc6,#82e2ff,#b3a8ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600}
-@media (prefers-reduced-motion:reduce){.olo::after{animation:none;transform:translateX(60%)}}
+@media (prefers-reduced-motion:reduce){.olo::after{animation:none;transform:translateX(-44.4444%)}}
 .fut img{display:block}.fut .volto{position:absolute;right:13%;top:17.5%;width:62%;height:auto}
 .val{position:absolute;left:14%;top:19%;width:22%;text-align:center}.val b{display:block;font-size:17px;font-size:17cqw}.val i{display:block;font-style:normal;font-size:9px;font-size:9cqw}
 .nom{position:absolute;left:10%;right:10%;top:63.5%;font-size:11px;font-size:11.5cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
@@ -539,5 +536,5 @@ background:linear-gradient(to top,rgba(0,0,0,.75) 12%,rgba(0,0,0,.35) 36%,rgba(0
 </div>
 <script src="assets/script.js"></script>
 <script>window.ALBUM_TOP=[["serie-a/frosinone","Frosinone"],["laliga/costa-adeje-tenerife","Costa Adeje Tenerife"],["mls/orlando-city-soccer-club","Orlando City Soccer Club"],["laliga/malaga-cf","Malaga CF"],["laliga/logrono-united","Logroño United"],["laliga/sevilla-fc","Sevilla FC"],["roshn-saudi-league/al-fateh","Al Fateh"],["roshn-saudi-league/al-khaleej","Al Khaleej"],["roshn-saudi-league/al-faisaly","Al Faisaly"],["ligue-1/le-mans-fc","Le Mans FC"],["ligue-1/montpellier-herault-sc","Montpellier Hérault SC"],["serie-a/lecce","Lecce"],["premier-league/birmingham-city","Birmingham City"],["laliga/real-racing-club","Real Racing Club"],["ligue-1/ogc-nice","OGC Nice"],["serie-a/udinese","Udinese"],["premier-league/hull-city","Hull City"],["laliga/deportivo-alaves","Deportivo Alavés"],["mls/chicago-fire-fc","Chicago Fire FC"],["roshn-saudi-league/al-qadsiah","Al Qadsiah"],["ligue-1/rc-strasbourg","RC Strasbourg"],["bundesliga/fc-augsburg","FC Augsburg"],["serie-a/sassuolo","Sassuolo"],["laliga/fc-badalona-women","FC Badalona Women"],["bundesliga/vfb-stuttgart","VfB Stuttgart"],["ligue-1/toulouse-fc","Toulouse FC"],["national-women-s-soccer-league/washington-spirit","Washington Spirit"],["laliga/rayo-vallecano","Rayo Vallecano"],["national-women-s-soccer-league/racing-louisville-fc","Racing Louisville FC"],["mls/vancouver-whitecaps-fc","Vancouver Whitecaps FC"],["serie-a/como","Como"],["roshn-saudi-league/al-hazem","Al Hazem"],["liga-portugal/sl-benfica","SL Benfica"],["premier-league/fulham","Fulham"],["national-women-s-soccer-league/north-carolina-courage","North Carolina Courage"],["mls/atlanta-united","Atlanta United"]]</script>
-<script src="/assets/album-fc27-pagina.js?v=e96e3d580d58" defer></script>
+<script src="/assets/album-fc27-pagina.js?v=e37154cf0d58" defer></script>
 </body></html>

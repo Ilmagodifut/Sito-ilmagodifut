@@ -65,7 +65,7 @@
   function carta(k){
     var o=k[1], l=o<65?1:o<75?2:3, q=k[9]+'_0'; if(!TINTE[q]) q=k[9]+'_'+l; if(!TINTE[q]) q='0_'+l;
     var t=TINTE[q]||'#fff', scuro=parseInt(t.slice(1,3),16)>128, d=el('div','fut'); d.title=k[0]; d.style.color=t; d.style.backgroundImage='url(/assets/carte/'+q+'.webp)';
-    if(k[4]){var h=el('div',scuro?'olo':'olo chiara'), u='url(/assets/carte/'+q+'.webp)'; h.style.webkitMaskImage=u; h.style.maskImage=u; d.appendChild(h); d.className='fut olografica'}
+    if(k[4]){var h=el('div','olo'); h.style.animationDelay=(-Math.random()*5).toFixed(2)+'s'; d.appendChild(h)}
     d.appendChild(foto('portraits/'+(k[5]&0xffffff),'volto','',160));
     var v=el('div','val'); v.appendChild(el('b','',o)); v.appendChild(el('i','',k[2])); d.appendChild(v); d.appendChild(el('span','nom',k[10]||k[0]));
     var b=el('div','ico'), m=scuro?'dark/':'light/'; b.appendChild(foto('flags/light/'+k[6],'ban','',40)); b.appendChild(foto('leagues/'+m+k[7],'','',40)); b.appendChild(foto('clubs/'+m+k[8],'','',40)); d.appendChild(b); return d;
