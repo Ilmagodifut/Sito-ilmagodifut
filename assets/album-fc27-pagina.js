@@ -65,6 +65,7 @@
   function carta(k){
     var o=k[1], l=o<65?1:o<75?2:3, q=k[9]+'_0'; if(!TINTE[q]) q=k[9]+'_'+l; if(!TINTE[q]) q='0_'+l;
     var t=TINTE[q]||'#fff', scuro=parseInt(t.slice(1,3),16)>128, d=el('div','fut'); d.title=k[0]; d.style.color=t; d.style.backgroundImage='url(/assets/carte/'+q+'.webp)';
+    if(k[4]){var h=el('div',scuro?'olo':'olo chiara'), u='url(/assets/carte/'+q+'.webp)'; h.style.webkitMaskImage=u; h.style.maskImage=u; d.appendChild(h); d.className='fut olografica'}
     d.appendChild(foto('portraits/'+(k[5]&0xffffff),'volto','',160));
     var v=el('div','val'); v.appendChild(el('b','',o)); v.appendChild(el('i','',k[2])); d.appendChild(v); d.appendChild(el('span','nom',k[10]||k[0]));
     var b=el('div','ico'), m=scuro?'dark/':'light/'; b.appendChild(foto('flags/light/'+k[6],'ban','',40)); b.appendChild(foto('leagues/'+m+k[7],'','',40)); b.appendChild(foto('clubs/'+m+k[8],'','',40)); d.appendChild(b); return d;
@@ -87,7 +88,7 @@
     var vm=el('div','pf vista'); vm.setAttribute('role','group'); vm.setAttribute('aria-label','Come vedere i giocatori');
     [['carte','Carte'],['elenco','Elenco']].forEach(function(o){var b=el('button','',o[1]);b.type='button';b.setAttribute('aria-pressed',vista===o[0]);b.addEventListener('click',function(){vista=o[0];disegna()});vm.appendChild(b)}); c.appendChild(vm);
     var l=el('ul',vista==='carte'?'rosa':'carte'); x.carte.forEach(function(k){
-      var li=el('li'); if(vista==='carte'){ li.appendChild(carta(k)); var pz=el('em','',f(k[3])); li.appendChild(pz); if(k[4]) li.appendChild(el('small','','olografica')); l.appendChild(li); return }
+      var li=el('li'); if(vista==='carte'){ li.appendChild(carta(k)); var pz=el('em','',f(k[3])); li.appendChild(pz); if(k[4]) li.appendChild(el('small','tolo','Olografica')); l.appendChild(li); return }
       li.appendChild(el('b','',k[1])); var n=el('span','',k[0]); if(k[2]||k[4]) n.appendChild(el('small','',[k[2],k[4]?'olografica':''].filter(Boolean).join(' · '))); li.appendChild(n); li.appendChild(el('em','',f(k[3]))); l.appendChild(li);
     }); c.appendChild(l);
     var nome=aperto.riga.querySelector('.sq').textContent.replace(/ \(.*/,''), q=el('div','fine'), im=el('img'), tx=el('div','dice'), z=el('a','btn-primary','Prova FUTMAGO gratis');
