@@ -175,6 +175,10 @@
   .fm-tabella th[scope="col"] { color: var(--text-muted); }
   .fm-nascosto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 768px) { .fm-piattaforme { grid-template-columns: 1fr; } }
+  /* Meno vuoto fra «Prova gratis» e «Scegli il tuo dispositivo» (chiesto il 14/12/2026). */
+  .hero { min-height: 0; padding-bottom: 3rem; }
+  .hero-actions { margin-bottom: 0; }
+  #installa { padding-top: 3rem; scroll-margin-top: 60px; }
 </style>
 <script type="application/ld+json">
 {
