@@ -156,7 +156,7 @@
       .fm-prezzo-pieno { color: #8a8f8a; text-decoration: line-through; font-weight: 700; font-size: 1.15rem; margin-right: .5rem; align-self: center; }
     </style>
     <div class="fm-promo-box" data-promo-box hidden>
-      <span class="fm-promo-titolo">Sconto Black Friday</span>
+      <span class="fm-promo-titolo" data-promo-titolo>Offerta</span>
       <div class="fm-promo-timer" data-promo-timer>
         <div class="fm-promo-blocco"><span class="fm-promo-num" data-t="g">0</span><span class="fm-promo-etichetta">GIORNI</span></div>
         <span class="fm-promo-sep">:</span>
@@ -197,6 +197,8 @@
       }
       fetch('https://futmago-licenza.futmago-api.workers.dev/v1/promo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' })
         .then(function (r) { return r.json(); })
+        /* Le carte prezzi stanno sotto questo script: se la risposta arriva prima che la pagina le abbia disegnate, si aspetta. */
+        .then(function (r) { return document.readyState === 'loading' ? new Promise(function (ok) { document.addEventListener('DOMContentLoaded', function () { ok(r); }); }) : r; })
         .then(function (r) {
           var p = r && r.promo;
           if (!p || !p.elite || Date.now() > p.al) return;
@@ -217,6 +219,9 @@
           var risparmio = cPass && cPass.querySelector('.pricing-savings');
           if (risparmio && pass > 0) risparmio.textContent = 'Risparmi il ' + Math.round((1 - pass / (MENSILE_ELITE * 12)) * 100) + '% vs mensile';
           var box = document.querySelector('[data-promo-box]');
+          /* Il titolo del box e' il nome della promo in corso (dal 16/12: non piu' scritto fisso «Black Friday»). */
+          var titoloBox = box.querySelector('[data-promo-titolo]');
+          if (titoloBox && p.etichetta) titoloBox.textContent = p.etichetta;
           var timer = box.querySelector('[data-promo-timer]');
           var due = function (n) { return (n < 10 ? '0' : '') + n; };
           var orologio = 0;

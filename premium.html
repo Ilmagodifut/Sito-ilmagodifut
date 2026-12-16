@@ -312,7 +312,7 @@
            promo questa fascia non compare piu', senza ripubblicare. -->
       <div class="fm-codice" data-promo-box hidden>
         <div class="fm-codice-attivo fm-promo">
-          <span class="fm-promo-titolo">Sconto Black Friday</span>
+          <span class="fm-promo-titolo" data-promo-titolo>Offerta</span>
           <div class="fm-promo-timer" data-promo-timer>
             <div class="fm-promo-blocco"><span class="fm-promo-num" data-t="g">0</span><span class="fm-promo-etichetta">GIORNI</span></div>
             <span class="fm-promo-sep">:</span>
@@ -724,6 +724,8 @@
       var box = document.querySelector('[data-promo-box]');
       if (box) {
         box.hidden = false;
+        var titoloBox = box.querySelector('[data-promo-titolo]');
+        if (titoloBox && p.etichetta) titoloBox.textContent = p.etichetta;
         /* Il tempo che resta, accanto al titolo (CHIESTO il 23/11). Finita la promo la pagina torna normale. */
         var timer = box.querySelector('[data-promo-timer]');
         var due = function (n) { return (n < 10 ? '0' : '') + n; };
