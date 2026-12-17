@@ -141,6 +141,14 @@
   .esito { margin-top: 10px; padding: 9px 11px; border-radius: 9px; font-weight: 600; display: none; font-size: .9rem; }
   .esito.ok { display: block; background: #16301f; border: 1px solid #2b6b41; color: var(--verde); }
   .esito.ko { display: block; background: #3a1d1d; border: 1px solid #6b2b2b; color: #ff9d9d; }
+  [hidden] { display: none !important; }
+  .codice-grande { margin-top: 10px; padding: 14px; border-radius: 12px; background: #16301f; border: 1px solid #2b6b41; text-align: center; }
+  .codice-grande strong { display: block; font-size: 2.4rem; letter-spacing: .25em; color: var(--verde); font-variant-numeric: tabular-nums; }
+  .codice-grande span { color: var(--spento); font-size: .85rem; }
+  .posta-righe { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 12px 0; font-size: .9rem; }
+  .posta-righe dt { color: var(--spento); }
+  .posta-righe dd { margin: 0; }
+  .posta-righe dd.ko { color: #ff9d9d; font-weight: 700; }
   .scheda-utente dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 8px 0 0; font-size: .9rem; }
   .scheda-utente dt { color: var(--spento); }
   .scheda-utente dd { margin: 0; }
@@ -490,6 +498,20 @@
         <div class="esito" id="esito-cerca"></div>
         <div id="scheda"></div>
       </section>
+      <section style="--i:2" class="box c12">
+        <h2>Email e codici</h2>
+        <p class="sotto">Per chi «non riceve il codice»: cosa è successo alle sue email, sblocco da Brevo, codice nuovo.</p>
+        <div class="fila" style="margin-top:0"><input type="email" id="posta-email" class="campo" placeholder="nome@email.it" style="flex:3 1 240px"><button type="button" id="posta-controlla" style="flex:1 1 120px">Controlla</button></div>
+        <div class="esito" id="esito-posta"></div>
+        <div id="posta-stato"></div>
+        <div class="fila" id="posta-azioni" hidden>
+          <button type="button" id="posta-invia">Invia nuovo codice</button>
+          <button type="button" id="posta-mostra" class="neutro">Mostra il codice a me</button>
+          <button type="button" id="posta-sblocca" class="neutro" hidden>Sblocca su Brevo</button>
+        </div>
+        <div class="esito" id="esito-posta-azione"></div>
+        <div id="posta-codice" class="codice-grande" hidden></div>
+      </section>
       <section style="--i:2" class="box c6">
         <h2>Regala Premium</h2>
         <p class="sotto">A un amico, a un creator, a chi ha avuto un problema. Il regalo non si rinnova: finisce da solo.</p>
@@ -546,7 +568,9 @@
     'codice-gia-usato': 'Uno dei due codici è già di un altro creator.',
     'codici-non-validi': 'I codici devono essere due, diversi, solo lettere e numeri (3-24).',
     'promo-non-validi': 'Gli ID promo devono iniziare con «promo_».',
-    'nome-non-valido': 'Scrivi un nome valido.'
+    'nome-non-valido': 'Scrivi un nome valido.',
+    'brevo-non-configurato': 'Sul server non c\u2019è la chiave di Brevo.',
+    'spedizione-fallita': 'Né Brevo né Resend hanno accettato l\u2019email: usa «Mostra il codice a me».'
   };
   var NOMI_FUNZIONI = { 'sbc': 'SBC', 'snipe': 'SNIPE', 'album': 'Album', 'automago': 'AUTOMAGO', 'soluzioni-multiple': 'Soluzioni multiple', 'completa-tutte': 'Completa tutte', 'pacchetti': 'Pacchetti' };
   var NOMI_PIANI = { mensile: 'Mensile', stagione: 'Stagione', regalo: 'Regalo', free: 'Free', mini: 'Mini Pass', season: 'Season Pass' };
@@ -1262,6 +1286,60 @@
       ['regalo-email', 'sblocca-email'].forEach(function (id) { $(id).value = u.email; });
     }).catch(function (e) { mostra('esito-cerca', false, e.message); });
   });
+
+  // ── email e codici (17/12/2026) ───────────────────────────────────────────
+  function oraBreve(ms) { return ms ? new Date(ms).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—'; }
+  function controllaPosta() {
+    var email = $('posta-email').value.trim();
+    $('esito-posta-azione').className = 'esito'; $('posta-codice').hidden = true;
+    $('posta-stato').innerHTML = ''; $('posta-azioni').hidden = true;
+    return parte('posta', { email: email }).then(function (r) {
+      var p = r.posta;
+      $('esito-posta').className = 'esito';
+      var dl = el('dl', { class: 'posta-righe' });
+      function voce(k, v, ko) { dl.append(el('dt', null, k)); dl.append(el('dd', ko ? { class: 'ko' } : null, v)); }
+      voce('Account FUTMAGO', p.account ? 'Sì' : 'No (non è mai entrato con questa email)');
+      voce('Ultimo codice chiesto', p.codice ? oraBreve(p.codice.chiestoIl) + (p.codice.valido ? ' · ancora valido' : ' · scaduto') + (p.codice.tentativi ? ' · ' + p.codice.tentativi + ' sbagliati' : '') : 'Nessuno negli ultimi 10 minuti');
+      voce('Richieste quest\u2019ora', String(p.richiesteUltimaOra) + (p.richiesteUltimaOra >= 3 ? ' (al limite: il cliente deve aspettare l\u2019ora dopo)' : ''), p.richiesteUltimaOra >= 3);
+      if (!p.brevo.configurato) voce('Brevo', 'Non configurato: le email partono con Resend');
+      else if (p.brevo.bloccato) voce('Brevo', 'BLOCCATA dal ' + data(p.brevo.bloccato.dal) + ': ' + p.brevo.bloccato.motivo + '. Le email non partono.', true);
+      else if (!p.brevo.errore) voce('Brevo', 'Non bloccata');
+      if (p.brevo.errore) voce('Brevo', 'Non risponde: ' + p.brevo.errore, true);
+      $('posta-stato').append(dl);
+      var box = el('div');
+      $('posta-stato').append(box);
+      tabella(box, ['Quando', 'Email', 'Cosa è successo'], p.brevo.eventi.map(function (e) {
+        return [oraBreve(e.quando), e.oggetto || '—', e.descrizione + (e.motivo ? ' · ' + e.motivo : '')];
+      }), [1, 2]);
+      $('posta-sblocca').hidden = !p.brevo.bloccato;
+      $('posta-azioni').hidden = false;
+    }).catch(function (e) { mostra('esito-posta', false, e.message); });
+  }
+  $('posta-controlla').addEventListener('click', controllaPosta);
+  $('posta-email').addEventListener('keydown', function (e) { if (e.key === 'Enter') controllaPosta(); });
+  $('posta-sblocca').addEventListener('click', function () {
+    parte('posta-sblocca', { email: $('posta-email').value.trim() })
+      .then(function (r) { return controllaPosta().then(function () { mostra('esito-posta-azione', true, 'Fatto: ' + r.email + ' non è più bloccata su Brevo.'); }); })
+      .catch(function (e) { mostra('esito-posta-azione', false, e.message); });
+  });
+  function codicePosta(mostraAMe) {
+    var email = $('posta-email').value.trim();
+    $('posta-codice').hidden = true;
+    parte('posta-codice', { email: email, mostra: mostraAMe }).then(function (r) {
+      var fino = new Date(r.scade).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+      if (mostraAMe) {
+        var c = $('posta-codice'); c.innerHTML = '';
+        c.append(el('strong', null, r.codice));
+        c.append(el('span', null, 'Per ' + r.email + ' · vale fino alle ' + fino + ', una volta sola. Il codice di prima non vale più.'));
+        c.hidden = false;
+        $('esito-posta-azione').className = 'esito';
+      } else {
+        mostra('esito-posta-azione', true, 'Codice nuovo spedito a ' + r.email + ' con ' + r.spedito + '. Vale fino alle ' + fino + '.');
+      }
+    }).catch(function (e) { mostra('esito-posta-azione', false, e.message); });
+  }
+  $('posta-invia').addEventListener('click', function () { codicePosta(false); });
+  $('posta-mostra').addEventListener('click', function () { codicePosta(true); });
 
   // ── le azioni dell'assistenza (identiche alla pagina Assistenza) ─────────
   $('sblocca').addEventListener('click', function () {
