@@ -1,5 +1,5 @@
 (function(){
-  var DATI='/assets/album-fc27.json?v=0d58b38c', LAV='/assets/album-fc27-conto.js?v=0d58b38c';
+  var DATI='/assets/album-fc27.json?v=8b63f0f9', LAV='/assets/album-fc27-conto.js?v=8b63f0f9';
   var $=function(i){return document.getElementById(i)}, tutti=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
   var f=function(n){return String(n).replace(/\B(?=(\d{3})+$)/g,'.')};
   var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -11,14 +11,15 @@
     lav=new Worker(LAV); lav.onmessage=arrivo; lav.onerror=function(){errore=true;scriviStato();if(aperto)disegna()};
     chiediPrezzi();
   }
-  function chiediPrezzi(){ giro++; ultimo=Date.now(); lav.postMessage({tipo:'prezzi',pf:pf,giro:giro,dati:new URL(DATI,location.href).href}); }
+  function chiediPrezzi(){ giro++; ultimo=Date.now(); lav.postMessage({tipo:'prezzi',pf:pf,giro:giro,dati:new URL(DATI,location.href).href,rarita:Object.keys(TINTE).map(parseFloat)}); }
   function conta(ids,subito){
     if(!pronti) return; ids=ids.filter(function(i){return !conti[i]&&(subito||!chiesti[i])}); if(!ids.length) return;
     ids.forEach(function(i){chiesti[i]=1}); lav.postMessage({tipo:'conta',ids:ids,subito:!!subito,pf:pf,giro:giro});
   }
   var quando='';
   function arrivo(e){
-    var m=e.data; if(m.giro!==giro) return;
+    var m=e.data; if(m.tipo==='sfondi'){ RADICE=m.radice; SFONDI=m.sfondi||{}; return }
+    if(m.giro!==giro) return;
     if(m.tipo==='errore'){ if(!pronti) errore=true; scriviStato(); if(aperto)disegna(); return }
     if(m.tipo==='pronti'){
       pronti=true; errore=false; conti={}; chiesti={}; var d=m.quando?new Date(m.quando):new Date();
@@ -28,7 +29,7 @@
     if(m.tipo==='conto'){ conti[m.id]=m.g; riga(m.id); if(aperto&&aperto.id===m.id) disegna(); classifica(); }
   }
   function scriviStato(){
-    stato.textContent=errore?'Non riesco a leggere i prezzi adesso: vedi quelli del 13 dicembre 2026.':pronti?'Prezzi '+(pf==='pc'?'PC':'console')+' delle '+quando+', si aggiornano da soli.':'Leggo i prezzi del momento…';
+    stato.textContent=errore?'Non riesco a leggere i prezzi adesso: vedi quelli del 27 dicembre 2026.':pronti?'Prezzi '+(pf==='pc'?'PC':'console')+' delle '+quando+', si aggiornano da soli.':'Leggo i prezzi del momento…';
   }
   /* per ogni grado: gettoni presi in tutto fin li' */
   function somme(g){var t=0;return g.map(function(x){t+=x.t;return t})}
@@ -60,11 +61,11 @@
     aperto={id:r.dataset.id,riga:r,pan:p,dove:c,grado:null}; avvia(); conta([aperto.id],true); disegna();
   }
   /* La carta: sfondo della rarita' nostro, volto bandiera lega e stemma dal sito pubblico di EA, senza dire da dove si arriva. */
-  var EA='https://www.ea.com/ea-sports-fc/ultimate-team/web-app/content/27A3C9F1-6B2E-4D7A-8C1F-2E9B5A4D6C7E/2027/fut/items/images/mobile/', TINTE={"0_1":"#3e281c","0_2":"#1e252a","0_3":"#2d2410","3_1":"#d98b68","3_2":"#e0e0e0","3_3":"#f6db7b","8_0":"#fffaf3","19_0":"#f7e39c","22_0":"#fff3cf","31_0":"#ffffff","33_0":"#ffd781","42_0":"#ffffff","43_0":"#ffffff","46_0":"#ffffff","50_0":"#ffffff","51_0":"#fcfcf7","54_0":"#d3f7ff","57_0":"#e1ff85","58_0":"#f2f2f2","62_0":"#fcfcf7","71_0":"#ffffff","79_0":"#ffffff","86_0":"#ffffff","87_0":"#fff6dd","90_0":"#fcfcf7","103_0":"#ffe9ca","105_0":"#ffffff","114_0":"#ffffff","150_0":"#fffdd8","151_0":"#fff1d7","177_0":"#f3f3f3"}, vista='carte';
+  var EA='https://www.ea.com/ea-sports-fc/ultimate-team/web-app/content/27A3C9F1-6B2E-4D7A-8C1F-2E9B5A4D6C7E/2027/fut/items/images/mobile/', TINTE={"0_1":"#3e281c","0_2":"#1e252a","0_3":"#2d2410","3_1":"#d98b68","3_2":"#e0e0e0","3_3":"#f6db7b","8_0":"#fffaf3","19_0":"#f7e39c","22_0":"#fff3cf","31_0":"#ffffff","33_0":"#ffd781","42_0":"#ffffff","43_0":"#ffffff","46_0":"#ffffff","50_0":"#ffffff","51_0":"#fcfcf7","54_0":"#d3f7ff","57_0":"#e1ff85","58_0":"#f2f2f2","62_0":"#fcfcf7","71_0":"#ffffff","79_0":"#ffffff","86_0":"#ffffff","87_0":"#fff6dd","90_0":"#fcfcf7","103_0":"#ffe9ca","105_0":"#ffffff","114_0":"#ffffff","150_0":"#fffdd8","151_0":"#fff1d7","177_0":"#f3f3f3"}, vista='carte', RADICE='', SFONDI={};
   function foto(p,c,alt,w){var i=el('img',c);i.referrerPolicy='no-referrer';i.loading='lazy';i.decoding='async';i.alt=alt;i.width=i.height=w;i.onerror=function(){i.style.visibility='hidden'};i.src=EA+p+'.png';return i}
   function carta(k){
-    var o=k[1], l=o<65?1:o<75?2:3, q=k[9]+'_0'; if(!TINTE[q]) q=k[9]+'_'+l; if(!TINTE[q]) q='0_'+l;
-    var t=TINTE[q]||'#fff', scuro=parseInt(t.slice(1,3),16)>128, d=el('div','fut'); d.title=k[0]; d.style.color=t; d.style.backgroundImage='url(/assets/carte/'+q+'.webp)';
+    var o=k[1], l=o<65?1:o<75?2:3, q=k[9]+'_0', n=null; if(!TINTE[q]) q=k[9]+'_'+l; if(!TINTE[q]){ n=SFONDI[k[9]]; q='0_'+l }
+    var t=n?n[1]:TINTE[q]||'#fff', scuro=parseInt(t.slice(1,3),16)>128, d=el('div','fut'); d.title=k[0]; d.style.color=t; d.style.backgroundImage='url('+(n?RADICE+n[0]:'/assets/carte/'+q+'.webp')+')';
     if(k[4]){var h=el('div','olo'); h.style.animationDelay=(-Math.random()*5).toFixed(2)+'s'; d.appendChild(h)}
     d.appendChild(foto('portraits/'+(k[5]&0xffffff),'volto','',160));
     var v=el('div','val'); v.appendChild(el('b','',o)); v.appendChild(el('i','',k[2])); d.appendChild(v); d.appendChild(el('span','nom',k[10]||k[0]));
