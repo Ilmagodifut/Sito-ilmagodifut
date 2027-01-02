@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FUTMAGO Premium | Il Mago di FUT</title>
-<meta name="description" content="FUTMAGO Premium: risolutore SBC, SNIPE, AUTOMAGO e Album senza limiti giornalieri. 5,99 al mese o 39,99 per tutta la stagione FC 27.">
+<meta name="description" content="FUTMAGO Premium: risolutore SBC, SNIPE, AUTOMAGO e Album senza limiti giornalieri. 5,99 al mese o 29,99 per tutta la stagione FC 27.">
 <link rel="canonical" href="https://ilmagodifut.com/premium">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ilmagodifut.com/premium">
 <meta property="og:title" content="FUTMAGO Premium | Il Mago di FUT">
-<meta property="og:description" content="SBC, SNIPE, AUTOMAGO e Album senza limiti nella Web App di FC 27. 5,99 € al mese o 39,99 € per tutta la stagione.">
+<meta property="og:description" content="SBC, SNIPE, AUTOMAGO e Album senza limiti nella Web App di FC 27. 5,99 € al mese o 29,99 € per tutta la stagione.">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Il Mago di FUT">
 <meta property="og:image" content="https://ilmagodifut.com/assets/images/og-futmago.jpg?v=fc27">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="FUTMAGO Premium | Il Mago di FUT">
-<meta name="twitter:description" content="SBC, SNIPE, AUTOMAGO e Album senza limiti nella Web App di FC 27. 5,99 € al mese o 39,99 € per tutta la stagione.">
+<meta name="twitter:description" content="SBC, SNIPE, AUTOMAGO e Album senza limiti nella Web App di FC 27. 5,99 € al mese o 29,99 € per tutta la stagione.">
 <meta name="twitter:image" content="https://ilmagodifut.com/assets/images/og-futmago.jpg?v=fc27">
 <link rel="icon" type="image/png" sizes="32x32" href="/futmago-icona-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/futmago-icona-180.png">
@@ -274,12 +274,12 @@
         </div>
 
         <div class="pricing-card featured">
-          <div class="pricing-tag"><span data-sconto>—</span> sulla stagione</div>
+          <div class="pricing-tag">Risparmi il <span data-sconto>37%</span> rispetto al mensile</div>
           <div class="pricing-name">STAGIONE FC 27</div>
           <div class="pricing-desc">Tutto FUTMAGO senza limiti per tutta la stagione.</div>
           <div class="pricing-price-row">
-            <span class="pricing-prima" data-prima-pass hidden>39,99 €</span>
-            <span class="pricing-price" data-prezzo-pass>39<span class="cent">,99</span><sup>€</sup></span>
+            <span class="pricing-prima" data-prima-pass hidden>29,99 €</span>
+            <span class="pricing-price" data-prezzo-pass>29<span class="cent">,99</span><sup>€</sup></span>
           </div>
           <div class="pricing-period">accesso per tutto FC 27</div>
           <ul class="pricing-features">
@@ -327,7 +327,7 @@
       <div class="fm-codice" data-codice-box>
         <div class="fm-codice-attivo" data-codice-attivo hidden>
           <span class="fm-codice-spunta">✓</span>
-          <span>Codice creator <b data-codice-nome></b> attivo: <b>Mensile 4,99 € il primo mese</b> e <b>Stagione FC 27 a 34,99 €</b>.</span>
+          <span>Codice creator <b data-codice-nome></b> attivo: <b>Mensile 4,99 € il primo mese</b> e <b>Stagione FC 27 a 24,99 €</b>.</span>
           <button type="button" class="fm-codice-togli" data-codice-togli>Rimuovi</button>
         </div>
       </div>
@@ -415,19 +415,19 @@
 
   /* I prezzi stanno scritti nelle schede: qui servono solo per lo sconto. */
   var PREZZO_MESE = 5.99;
-  var PREZZO_STAGIONE = 39.99;
+  var PREZZO_STAGIONE = 29.99;
 
   /*
    * Il risparmio non si scrive a mano: si calcola. Un numero scritto a mano e
    * un prezzo cambiato dopo sono due cose che prima o poi non tornano, e
    * quella che l'utente nota e' sempre la percentuale sbagliata.
    *
-   * Undici mesi dal primo ottobre 2026 al 15 settembre 2027, arrotondati per
+   * Otto mesi dal 2 gennaio al 15 settembre 2027, arrotondati per
    * difetto: meglio promettere meno.
    */
-  var MESI_STAGIONE = 11;
+  var MESI_STAGIONE = 8;
   var sconto = Math.floor((1 - PREZZO_STAGIONE / (PREZZO_MESE * MESI_STAGIONE)) * 100);
-  document.querySelector('[data-sconto]').textContent = '-' + sconto + '%';
+  document.querySelector('[data-sconto]').textContent = sconto + '%';
 
   /*
    * Un tasto morto che sembra vivo e' il difetto peggiore di questa pagina:
@@ -625,12 +625,12 @@
     document.querySelector('[data-prima-pass]').hidden = !dati;
     if (dati) {
       prezzo('[data-prezzo-mese]', 4, 99);
-      prezzo('[data-prezzo-pass]', 34, 99);
+      prezzo('[data-prezzo-pass]', 24, 99);
       document.querySelector('[data-periodo-mese]').textContent = 'il primo mese, poi 5,99 € al mese';
       nome.textContent = dati.nome;
     } else {
       prezzo('[data-prezzo-mese]', 5, 99);
-      prezzo('[data-prezzo-pass]', 39, 99);
+      prezzo('[data-prezzo-pass]', 29, 99);
       document.querySelector('[data-periodo-mese]').textContent = 'annulla quando vuoi';
     }
     attivo.hidden = !dati;
@@ -748,7 +748,7 @@
       /* Il risparmio sulla stagione si rifà sul prezzo scontato (CHIESTO il 23/11), stessa regola di sopra. */
       var scontoEl = document.querySelector('[data-sconto]');
       var mPass = String(p.pass).match(/(\d+),(\d\d)/);
-      if (scontoEl && mPass) scontoEl.textContent = '-' + Math.floor((1 - Number(mPass[1] + '.' + mPass[2]) / (5.99 * 11)) * 100) + '%';
+      if (scontoEl && mPass) scontoEl.textContent = Math.floor((1 - Number(mPass[1] + '.' + mPass[2]) / (5.99 * 8)) * 100) + '%';
       var creator = document.querySelector('[data-codice-attivo]');
       if (creator) creator.hidden = true;
     })

@@ -207,7 +207,7 @@
           /*
            * Le percentuali di risparmio si rifanno sui prezzi scontati (CHIESTO
            * il 23/11), con la stessa regola di quelle scritte nella pagina:
-           * Mini contro 3 mesi di Mensile, Season contro 12 mesi, arrotondate.
+           * Mini contro 3 mesi di Mensile, Season contro gli 8 mesi che restano alla stagione (dal 02/01/2027), arrotondate.
            */
           var MENSILE_ELITE = 9.99;
           var numero = function (t) { var m = String(t).match(/(\d+),(\d\d)/); return m ? Number(m[1] + '.' + m[2]) : 0; };
@@ -217,7 +217,7 @@
           var tagMini = cMini && cMini.querySelector('.pricing-tag');
           if (tagMini && mini > 0) tagMini.textContent = Math.round((1 - mini / (MENSILE_ELITE * 3)) * 100) + '% di sconto';
           var risparmio = cPass && cPass.querySelector('.pricing-savings');
-          if (risparmio && pass > 0) risparmio.textContent = 'Risparmi il ' + Math.round((1 - pass / (MENSILE_ELITE * 12)) * 100) + '% vs mensile';
+          if (risparmio && pass > 0) risparmio.textContent = 'Risparmi il ' + Math.round((1 - pass / (MENSILE_ELITE * 8)) * 100) + '% vs mensile';
           var box = document.querySelector('[data-promo-box]');
           /* Il titolo del box e' il nome della promo in corso (dal 16/12: non piu' scritto fisso «Black Friday»). */
           var titoloBox = box.querySelector('[data-promo-titolo]');
@@ -280,9 +280,9 @@
         <span class="pricing-tag">Più scelto</span>
         <div class="pricing-name">Season Pass</div>
         <div class="pricing-desc">Accesso per tutta la stagione di FC27 ad un <span class="g">prezzo super scontato</span></div>
-        <div class="pricing-price-row"><span class="pricing-price"><sup>€</sup>49<span style="font-size:.5em;vertical-align:baseline">.99</span></span></div>
+        <div class="pricing-price-row"><span class="pricing-price"><sup>€</sup>39<span style="font-size:.5em;vertical-align:baseline">.99</span></span></div>
         <div class="pricing-period" style="visibility:hidden;">spacer</div>
-        <div class="pricing-savings">Risparmi il 58% vs mensile</div>
+        <div class="pricing-savings">Risparmi il 50% vs mensile</div>
         <ul class="pricing-features">
           <li><span class="check">✓</span> Accesso al canale e gruppo Telegram privato</li>
           <li><span class="check">✓</span> Investimenti esclusivi con nomi e prezzi</li>
@@ -418,7 +418,7 @@
     {
       "@type": "Offer",
       "name": "Season Pass - stagione FC27",
-      "price": "49.99",
+      "price": "39.99",
       "priceCurrency": "EUR",
       "url": "https://ilmagodifut.com/#promo",
       "availability": "https://schema.org/InStock"
